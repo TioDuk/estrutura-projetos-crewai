@@ -1,0 +1,50 @@
+planning_task:
+  description: >
+    Crie um esboço detalhado para um post de blog sobre {topic}.
+
+    O esboço deve incluir:
+    - Um título atraente
+    - Um gancho de introdução
+    - 3 a 5 seções principais com os pontos-chave de cada uma
+    - Uma conclusão com uma chamada para ação
+
+    Faça o esboço detalhado o bastante para que um redator consiga
+    produzir o post completo a partir dele, sem pesquisa adicional.
+  expected_output: >
+    Um esboço estruturado de post de blog, com título, notas de
+    introdução, detalhamento das seções e notas de conclusão.
+  agent: planner
+
+writing_task:
+  description: >
+    Usando o esboço fornecido, escreva um post de blog completo sobre {topic}.
+
+    Requisitos:
+    - Siga a estrutura do esboço de perto
+    - Escreva num tom claro, envolvente e coloquial
+    - Cada seção deve ter 2 a 3 parágrafos
+    - Inclua uma introdução e uma conclusão fortes
+    - Mire em torno de 800 a 1500 palavras
+  expected_output: >
+    Um post de blog completo em formato markdown, pronto para edição.
+    O post deve seguir o esboço e ser bem escrito, com transições
+    claras entre as seções.
+  agent: writer
+
+editing_task:
+  description: >
+    Revise e edite o post de blog sobre {topic}.
+
+    Foque em:
+    - Corrigir erros de gramática e ortografia
+    - Melhorar a clareza e a fluidez das frases
+    - Garantir um tom consistente do início ao fim
+    - Fortalecer a introdução e a conclusão
+    - Remover redundâncias
+
+    Não reescreva o post — apenas refine e finalize.
+  expected_output: >
+    O post final, polido, em formato markdown, sem '```'.
+    Pronto para publicação, com formatação limpa e texto profissional.
+  agent: editor
+  output_file: output/post.md
