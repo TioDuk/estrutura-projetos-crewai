@@ -1,18 +1,17 @@
 # Estrutura de Projetos com CrewAI
 
-Projeto do curso da DIO "Criando Agentes de IA com CrewAI" (atividade Estrutura de Projetos).
+Projeto do curso da DIO "Criando Agentes de IA com CrewAI". Um Flow com três agentes (planejador, redator e editor) escreve um post de blog em `output/post.md`.
 
-Um Flow com três agentes (planejador, redator e editor) que escreve um post de blog e salva em `output/post.md`. Os agentes e as tarefas estão em português.
-
-## Como rodar
+## Como criar e executar
 
 ```bash
-crewai create flow estrutura_projetos_crewai
+crewai create flow estruturas_projetos_crewai   # só para criar do zero
+cd estruturas_projetos_crewai
 crewai install
 crewai run
 ```
 
-Antes do primeiro `run`, copie o `.env.example` para `.env` e coloque sua chave:
+Antes do primeiro `crewai run`, copie `.env.example` para `.env` e preencha:
 
 ```
 GEMINI_API_KEY=sua_chave_aqui
@@ -23,37 +22,30 @@ MODEL=gemini/gemini-3.5-flash-lite
 
 ```
 estruturas_projetos_crewai/
-├── src/
-│   └── my_first_flow/
-│       ├── main.py
-│       ├── crews/
-│       │   └── content_crew/
-│       │       ├── config/
-│       │       │   ├── agents.yaml
-│       │       │   └── tasks.yaml
-│       │       └── content_crew.py
-│       └── tools/
-│           └── custom_tool.py
-├── output/
-│   └── post.md
+├── src/my_first_flow/
+│   ├── main.py
+│   ├── crews/content_crew/
+│   │   ├── config/
+│   │   │   ├── agents.yaml
+│   │   │   └── tasks.yaml
+│   │   └── content_crew.py
+│   └── tools/custom_tool.py
+├── output/post.md
 ├── .env.example
-├── .gitignore
 ├── pyproject.toml
 └── uv.lock
 ```
 
-## Principais arquivos e pastas
+| Arquivo | Para que serve |
+|---|---|
+| `main.py` | Ponto de entrada: define o tema e executa planejar → escrever → salvar |
+| `agents.yaml` | Papel, objetivo e história de cada agente |
+| `tasks.yaml` | Tarefas de planejar, escrever e revisar |
+| `content_crew.py` | Monta a equipe a partir dos arquivos YAML |
+| `custom_tool.py` | Exemplo de ferramenta personalizada |
+| `output/post.md` | Post gerado (sobrescrito a cada execução) |
+| `.env.example` | Modelo do `.env`, que não vai para o Git |
+| `pyproject.toml` | Dependências do projeto |
+| `uv.lock` | Versões travadas das dependências |
 
-- `src/my_first_flow/main.py` — ponto de entrada do Flow: define o tema e encadeia planejar → escrever → salvar.
-- `src/my_first_flow/crews/content_crew/config/agents.yaml` — os três agentes (planejador, redator e editor), com papel, objetivo e backstory.
-- `src/my_first_flow/crews/content_crew/config/tasks.yaml` — as três tarefas (planejar, escrever e revisar o post) e o arquivo de saída.
-- `src/my_first_flow/crews/content_crew/content_crew.py` — liga os agentes e as tarefas do YAML ao Crew.
-- `src/my_first_flow/tools/custom_tool.py` — ferramenta personalizada do projeto (exemplo do scaffold).
-- `output/post.md` — o post gerado pelo Flow. Cada `run` sobrescreve este arquivo.
-- `.env.example` — modelo do `.env` (chaves de API e modelo usado). O `.env` real não vai para o Git.
-- `pyproject.toml` — dependências do projeto (gerenciado com `uv`).
-- `uv.lock` — versões travadas das dependências.
-
-Arquivos gerados pelo scaffold (`.claude/`, `AGENTS.md`, `CLAUDE.md`, `CURSOR.md`, `GEMINI.md`, `skills-lock.json`) não precisam de edição.
-
-> O pacote interno ainda se chama `my_first_flow` (nome do scaffold); a pasta do projeto é `estruturas_projetos_crewai`.
+> O pacote interno mantém o nome `my_first_flow`.
